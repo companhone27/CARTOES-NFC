@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta
+    name="description"
+    content="Informações e contatos de emergência de Saulo."
+  >
+
+  <meta name="theme-color" content="#b42318">
+
+  <title>Emergência — Saulo</title>
+
+  <style>
+    :root {
+      --vermelho: #b42318;
+      --vermelho-escuro: #7a1912;
+      --vermelho-claro: #fff1f0;
+      --verde: #15803d;
+      --verde-escuro: #11632f;
+      --whatsapp: #128c45;
+      --azul: #1d4ed8;
+      --azul-escuro: #173ea8;
+      --texto: #1f2937;
+      --texto-secundario: #667085;
+      --fundo: #f3f4f6;
+      --branco: #ffffff;
+      --borda: #e5e7eb;
+      --sombra: 0 12px 32px rgba(16, 24, 40, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding:
+        env(safe-area-inset-top)
+        0
+        env(safe-area-inset-bottom);
+      background: var(--fundo);
+      color: var(--texto);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+      line-height: 1.5;
+    }
+
+    .pagina {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .alerta {
+      overflow: hidden;
+      margin-bottom: 16px;
+      border-radius: 24px;
+      background:
+        linear-gradient(
+          145deg,
+          var(--vermelho),
+          var(--vermelho-escuro)
+        );
+      color: var(--branco);
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .alerta-conteudo {
+      padding: 28px 22px;
+    }
+
+    .icone-alerta {
+      display: flex;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 38px;
+    }
+
+    .alerta h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 7vw, 34px);
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+
+    .alerta p {
+      max-width: 480px;
+      margin: 0 auto;
+      font-size: 16px;
+      opacity: 0.96;
+    }
+
+    .cartao {
+      margin-bottom: 16px;
+      padding: 22px;
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      background: var(--branco);
+      box-shadow: 0 5px 18px rgba(16, 24, 40, 0.07);
+    }
+
+    .identificacao {
+      text-align: center;
+    }
+
+    .avatar {
+      display: flex;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid var(--vermelho-claro);
+      border-radius: 50%;
+      background: var(--vermelho);
+      color: var(--branco);
+      font-size: 42px;
+    }
+
+    .identificacao h2 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .nascimento {
+      margin: 0;
+      color: var(--texto-secundario);
+      font-size: 16px;
+    }
+
+    .titulo-secao {
+      display: flex;
+      margin: 0 0 18px;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+    }
+
+    .responsavel {
+      padding: 18px 0;
+      border-top: 1px solid var(--borda);
+    }
+
+    .responsavel:first-of-type {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .responsavel:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .responsavel h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .parentesco {
+      margin: 0 0 8px;
+      color: var(--texto-secundario);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .telefone {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--texto);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .botoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .botao {
+      display: flex;
+      min-height: 52px;
+      padding: 13px 14px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 14px;
+      color: var(--branco);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+    }
+
+    .botao:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .ligar {
+      background: var(--verde);
+    }
+
+    .ligar:hover {
+      background: var(--verde-escuro);
+    }
+
+    .whatsapp {
+      background: var(--whatsapp);
+    }
+
+    .salvar {
+      width: 100%;
+      margin-top: 6px;
+      background: var(--azul);
+    }
+
+    .salvar:hover {
+      background: var(--azul-escuro);
+    }
+
+    .informacoes {
+      display: grid;
+      gap: 12px;
+    }
+
+    .informacao {
+      display: flex;
+      padding: 15px;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      background: #fafafa;
+    }
+
+    .informacao-icone {
+      display: flex;
+      min-width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--vermelho-claro);
+      font-size: 23px;
+    }
+
+    .informacao-texto {
+      min-width: 0;
+    }
+
+    .informacao-texto span {
+      display: block;
+      color: var(--texto-secundario);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .informacao-texto strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 17px;
+    }
+
+    .aviso {
+      padding: 18px;
+      border: 1px solid #f5c2c0;
+      border-radius: 18px;
+      background: var(--vermelho-claro);
+      color: #64150f;
+      text-align: center;
+    }
+
+    .aviso strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 8px 12px 22px;
+      color: var(--texto-secundario);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      .pagina {
+        padding: 10px;
+      }
+
+      .cartao {
+        padding: 18px;
+        border-radius: 19px;
+      }
+
+      .alerta {
+        border-radius: 19px;
+      }
+
+      .botoes {
+        grid-template-columns: 1fr;
+      }
+
+      .botao {
+        min-height: 55px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="pagina">
+
+    <section class="alerta">
+      <div class="alerta-conteudo">
+        <div class="icone-alerta" aria-hidden="true">!</div>
+
+        <h1>CRIANÇA ENCONTRADA</h1>
+
+        <p>
+          Se Saulo estiver perdido ou precisar de ajuda,
+          entre imediatamente em contato com um dos responsáveis.
+        </p>
+      </div>
+    </section>
+
+    <section class="cartao identificacao">
+      <div class="avatar" aria-hidden="true">👦</div>
+
+      <h2>Saulo de Albuquerque Salerno de Moura</h2>
+
+      <p class="nascimento">
+        Nascimento: <strong>01/03/2024</strong>
+      </p>
+    </section>
+
+    <section class="cartao">
+      <h2 class="titulo-secao">
+        <span aria-hidden="true">📞</span>
+        Contatos de emergência
+      </h2>
+
+      <article class="responsavel">
+        <p class="parentesco">Mãe</p>
+
+        <h3>Rafaela de Albuquerque Salerno de Moura</h3>
+
+        <a class="telefone" href="tel:+5521995557994">
+          (21) 99555-7994
+        </a>
+
+        <div class="botoes">
+          <a
+            class="botao ligar"
+            href="tel:+5521995557994"
+            aria-label="Ligar para Rafaela"
+          >
+            📞 Ligar para a mãe
+          </a>
+
+          <a
+            class="botao whatsapp"
+            href="https://wa.me/5521995557994?text=Ol%C3%A1%2C%20estou%20entrando%20em%20contato%20por%20causa%20do%20cart%C3%A3o%20de%20emerg%C3%AAncia%20do%20Saulo."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com Rafaela pelo WhatsApp"
+          >
+            💬 WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <article class="responsavel">
+        <p class="parentesco">Pai</p>
+
+        <h3>Fernando Companhone Salerno de Moura</h3>
+
+        <a class="telefone" href="tel:+5521998077895">
+          (21) 99807-7895
+        </a>
+
+        <div class="botoes">
+          <a
+            class="botao ligar"
+            href="tel:+5521998077895"
+            aria-label="Ligar para Fernando"
+          >
+            📞 Ligar para o pai
+          </a>
+
+          <a
+            class="botao whatsapp"
+            href="https://wa.me/5521998077895?text=Ol%C3%A1%2C%20estou%20entrando%20em%20contato%20por%20causa%20do%20cart%C3%A3o%20de%20emerg%C3%AAncia%20do%20Saulo."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com Fernando pelo WhatsApp"
+          >
+            💬 WhatsApp
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cartao">
+      <h2 class="titulo-secao">
+        <span aria-hidden="true">🏥</span>
+        Informações médicas
+      </h2>
+
+      <div class="informacoes">
+        <div class="informacao">
+          <div class="informacao-icone" aria-hidden="true">🩸</div>
+
+          <div class="informacao-texto">
+            <span>Tipo sanguíneo</span>
+            <strong>O positivo (O+)</strong>
+          </div>
+        </div>
+
+        <div class="informacao">
+          <div class="informacao-icone" aria-hidden="true">⚠️</div>
+
+          <div class="informacao-texto">
+            <span>Alergias conhecidas</span>
+            <strong>Não possui</strong>
+          </div>
+        </div>
+
+        <div class="informacao">
+          <div class="informacao-icone" aria-hidden="true">💊</div>
+
+          <div class="informacao-texto">
+            <span>Medicamentos de uso contínuo</span>
+            <strong>Nenhum</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2 class="titulo-secao">
+        <span aria-hidden="true">📇</span>
+        Salvar os contatos
+      </h2>
+
+      <p>
+        Toque no botão abaixo para abrir o cartão com os dois
+        responsáveis e adicioná-lo aos contatos do celular.
+      </p>
+
+      <a
+        class="botao salvar"
+        href="responsaveis-saulo.vcf"
+        download="Responsaveis-do-Saulo.vcf"
+      >
+        📇 Adicionar responsáveis aos contatos
+      </a>
+    </section>
+
+    <section class="aviso">
+      <strong>Informação de emergência</strong>
+
+      Esta página foi criada para auxiliar na identificação e no contato
+      com os responsáveis por Saulo. Em situação de risco imediato,
+      acione também os serviços públicos de emergência.
+    </section>
+
+    <footer>
+      Última atualização: julho de 2026.
+    </footer>
+
+  </main>
+</body>
+</html>
