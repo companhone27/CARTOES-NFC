@@ -1,0 +1,17 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Emergência Saulo;Rafaela;;;
+FN:Rafaela - Mãe do Saulo
+TEL;TYPE=CELL,VOICE:+5521995557994
+TEL;TYPE=CELL:+5521995557994
+NOTE:Mãe e contato de emergência de Saulo de Albuquerque Salerno de Moura.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Emergência Saulo;Fernando;;;
+FN:Fernando - Pai do Saulo
+TEL;TYPE=CELL,VOICE:+5521998077895
+TEL;TYPE=CELL:+5521998077895
+NOTE:Pai e contato de emergência de Saulo de Albuquerque Salerno de Moura.
+END:VCARD
